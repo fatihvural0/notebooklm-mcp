@@ -1,0 +1,11 @@
+# Google oturumu ve kişisel kayıtlar: ASLA depoya girmez
+profil/
+ajan-defterleri.json
+
+# yerel çalışma dosyaları
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+.calisiyor
