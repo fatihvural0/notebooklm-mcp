@@ -83,6 +83,17 @@ async def _defter_hazir(page) -> None:
     await page.wait_for_timeout(1200)
 
 
+async def _liste_gorunumu(page) -> None:
+    """Satırlar yalnız liste görünümünde var: kart görünümü açıksa listeye geç."""
+    await page.wait_for_timeout(1500)
+    if await page.evaluate("document.querySelectorAll('tr[data-testid=notebook-row]').length"):
+        return
+    dugme = page.locator('button[aria-label="Liste görünümü"]')
+    if await dugme.count():
+        await dugme.first.click()
+        await page.wait_for_timeout(1500)
+
+
 async def _ana_sayfa(page) -> None:
     await page.goto(KOK_URL + DIL, wait_until="domcontentloaded")
     satir_js = "document.querySelectorAll('a.project-table-title, [data-testid=notebook-row]').length"
@@ -91,6 +102,7 @@ async def _ana_sayfa(page) -> None:
         tumu = page.get_by_role("tab", name="Tümü")
         if await tumu.count():
             await tumu.first.click()
+        await _liste_gorunumu(page)
     if not await _bekle(page, satir_js, HAZIR_SN):
         if "accounts.google.com" in page.url:
             raise NotebookHatasi("Google girişi yok ya da düşmüş: giris.py ile profile gir (README)")
@@ -109,6 +121,7 @@ async def _liste(page) -> list[dict]:
     if await benim.count():
         await benim.first.click()
         await page.wait_for_timeout(2500)
+        await _liste_gorunumu(page)
         onceki = -1
         for _ in range(10):   # uzun liste kaydırdıkça gelir
             n = await page.evaluate("document.querySelectorAll('tr[data-testid=notebook-row]').length")

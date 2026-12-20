@@ -53,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File .\kur.ps1
 ```
 
 1. Betik gerekli paketleri kurar.
-2. Bir Chrome penceresi açılır. **Kendi Google hesabınla** gir, defter listesi görününce pencereyi kapat ve PowerShell'de Enter'a bas.
+2. Bir Chrome penceresi açılır. **Kendi Google hesabınla** gir, defter listesi görününce pencereyi kapat ve PowerShell'de Enter'a bas. Hesabında hiç not defteri yoksa kapatmadan önce orada bir tane oluştur.
 3. Claude'u tamamen kapatıp yeniden aç.
 4. Dene: "NotebookLM defterlerimi listele".
 
