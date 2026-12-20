@@ -7,7 +7,8 @@ import subprocess
 
 import tarayici
 
-URL = "https://notebook.google.com/?hl=tr"
+# doğrudan Google giriş ekranı; girişten sonra NotebookLM açılır (girişsiz NotebookLM yalnız tanıtım sayfası gösterir)
+URL = "https://accounts.google.com/ServiceLogin?hl=tr&continue=https%3A%2F%2Fnotebook.google.com%2F%3Fhl%3Dtr"
 
 if __name__ == "__main__":
     tarayici.kapat()  # aracın açık bıraktığı pencere varsa kapat: giriş temiz Chrome'da yapılır
