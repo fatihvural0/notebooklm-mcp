@@ -146,7 +146,7 @@ async def notebooklm_devret(defter: str) -> dict:
 @mcp.tool()
 async def notebooklm_kapat() -> str:
     """Aracın açtığı Chrome'u düzgün kapatır."""
-    tarayici.kapat()
+    await asyncio.to_thread(tarayici.kapat)   # kapat kendi olay döngüsünü açar: ayrı iş parçacığında
     return "kapandı"
 
 
